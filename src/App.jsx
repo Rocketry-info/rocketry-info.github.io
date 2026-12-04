@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 const CAMERAS = [
-  { id: 'rover2', name: 'Starbase Rover 2.0 Cam', info: 'OLP-1 & OLP-2 // 24/7 Pad View', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=tS2PHJmvJzo' },
-  { id: 'sentinel', name: 'Starbase Sentinel Cam', info: 'Build Site & Mega Bays // 24/7', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=IQV0DlS1Ew0' },
-  { id: 'sapphire', name: 'Starbase Sapphire Cam', info: 'Boca Chica Beach & Launch Complex', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=WLyUCY2lh0M' },
+  { id: 'nasa', name: 'NASA Live Spaceflight & Pad Broadcast', info: 'NASA+ / Official Spaceflight Feed (Embed-Enabled)', embed: 'https://youtube.com', link: 'https://youtube.com', preview: 'https://nasa.gov' },
+  { id: 'rover2', name: 'Starbase Rover 2.0 Cam (OLP-1 & OLP-2)', info: 'LabPadre 24/7 Pad View • Starbase, Boca Chica, TX', embed: null, link: 'https://www.youtube.com/watch?v=tS2PHJmvJzo', preview: 'https://nasa.gov' },
+  { id: 'sentinel', name: 'Starbase Sentinel Cam (Mega Bays)', info: 'LabPadre 24/7 Production & Stacking View', embed: null, link: 'https://www.youtube.com/watch?v=IQV0DlS1Ew0', preview: 'https://nasa.gov' },
 ];
 
 const ALERTS = [
@@ -13,10 +13,10 @@ const ALERTS = [
 ];
 
 const PHOTOS = [
-  { id: 1, title: 'Starship Full Stack at Starbase', cam: 'PAD CAM 01', img: 'https://wikimedia.org' },
-  { id: 2, title: 'Starship Prototype Mk1 Nosecone', cam: 'BUILD SITE CAM', img: 'https://wikimedia.org' },
-  { id: 3, title: 'Starship SN5 Crane Lift', cam: 'HIGH BAY CAM', img: 'https://wikimedia.org' },
-  { id: 4, title: 'Starship Deep Space Concept', cam: 'MISSION RENDER', img: 'https://wikimedia.org' },
+  { id: 1, title: 'Starship Launch Plume Seen from ISS', cam: 'ISS ORBITAL CAM // NASA', img: 'https://nasa.gov' },
+  { id: 2, title: 'Starship Launch Plume & Booster Splashdown', cam: 'ISS TRACKING // NASA', img: 'https://nasa.gov' },
+  { id: 3, title: 'SpaceX Launch Tower Integration at LC-39A', cam: 'KSC PAD CAM // NASA', img: 'https://nasa.gov' },
+  { id: 4, title: 'Starship Super Heavy Liftoff Telemetry', cam: 'PAD REMOTE // SPACEX/NASA', img: 'https://nasa.gov' },
 ];
 
 export default function App() {
@@ -41,7 +41,7 @@ export default function App() {
           <span className="text-2xl">🚀</span>
           <div>
             <h1 className="font-bold text-lg tracking-wider uppercase">Starship Mission Control</h1>
-            <p className="text-xs text-slate-400">SpaceX Starship V3 • Starbase Cameras, Alerts & Imagery</p>
+            <p className="text-xs text-slate-400">SpaceX Starship V3 • Starbase Cameras, Alerts & NASA Imagery</p>
           </div>
         </div>
         <button onClick={() => setArmed(!armed)} className={`px-4 py-2 rounded-lg text-xs font-bold cursor-pointer ${armed ? 'bg-emerald-600 text-white' : 'bg-sky-500 text-slate-950'}`}>
@@ -79,13 +79,24 @@ export default function App() {
                     CAM 0{i + 1}
                   </button>
                 ))}
-                <a href={cam.link} target="_blank" rel="noreferrer" className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400">
-                  Open ↗
-                </a>
               </div>
             </div>
-            <div className="aspect-video bg-black">
-              <iframe key={cam.id} src={cam.embed} title={cam.name} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+            <div className="aspect-video bg-black relative">
+              {cam.embed ? (
+                <iframe key={cam.id} src={cam.embed} title={cam.name} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+              ) : (
+                <div className="w-full h-full relative flex flex-col items-center justify-center text-center p-6">
+                  <img src={cam.preview} alt={cam.name} className="absolute inset-0 w-full h-full object-cover opacity-40" />
+                  <div className="relative z-10 max-w-md bg-slate-950/85 border border-slate-700 p-5 rounded-2xl">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-400">24/7 Live Starbase Feed</span>
+                    <h4 className="text-lg font-bold text-white mt-1">{cam.name}</h4>
+                    <p className="text-xs text-slate-300 mt-1 mb-4">This camera restricts third-party iframe embeds—click below to open the live 24/7 stream directly.</p>
+                    <a href={cam.link} target="_blank" rel="noreferrer" className="inline-block bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-5 py-2.5 rounded-lg">
+                      Watch Live Stream ↗
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -102,7 +113,7 @@ export default function App() {
         </section>
 
         <section>
-          <h3 className="text-lg font-bold mb-4">📸 Starship & Starbase Imagery</h3>
+          <h3 className="text-lg font-bold mb-4">📸 NASA & SpaceX Starship Imagery</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PHOTOS.map((p) => (
               <div key={p.id} onClick={() => setZoom(p)} className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden cursor-pointer hover:border-sky-500 transition">
