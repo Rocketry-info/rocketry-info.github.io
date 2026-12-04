@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 const CAMERAS = [
-  { id: 'nsf', name: 'Starbase Live (Pad 1 & 2)', info: 'OLP-2 // Booster 23 & Ship 43 Prep', url: 'https://youtube.com' },
-  { id: 'lab', name: 'Production & Mega Bay', info: 'Mega Bay 1 & 2 // Stacking', url: 'https://youtube.com' },
-  { id: 'spx', name: 'SpaceX Flight Broadcast', info: 'Flight 16 Webcast Feed', url: 'https://youtube.com' },
+  { id: 'rover2', name: 'Starbase Rover 2.0 Cam', info: 'OLP-1 & OLP-2 // 24/7 Pad View', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=tS2PHJmvJzo' },
+  { id: 'sentinel', name: 'Starbase Sentinel Cam', info: 'Build Site & Mega Bays // 24/7', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=IQV0DlS1Ew0' },
+  { id: 'sapphire', name: 'Starbase Sapphire Cam', info: 'Boca Chica Beach & Launch Complex', embed: 'https://youtube-nocookie.com', link: 'https://www.youtube.com/watch?v=WLyUCY2lh0M' },
 ];
 
 const ALERTS = [
@@ -13,10 +13,10 @@ const ALERTS = [
 ];
 
 const PHOTOS = [
-  { id: 1, title: 'Starship Full Stack on Pad', cam: 'PAD CAM 01', img: 'https://wikimedia.org' },
-  { id: 2, title: '33 Raptor Engines at Liftoff', cam: 'TRACKING CAM', img: 'https://wikimedia.org' },
-  { id: 3, title: 'Mechazilla Tower Catch', cam: 'TOWER ARM CAM', img: 'https://wikimedia.org' },
-  { id: 4, title: 'Orbital Re-Entry Plasma', cam: 'FLAP CAM', img: 'https://wikimedia.org' },
+  { id: 1, title: 'Starship Full Stack at Starbase', cam: 'PAD CAM 01', img: 'https://wikimedia.org' },
+  { id: 2, title: 'Starship Prototype Mk1 Nosecone', cam: 'BUILD SITE CAM', img: 'https://wikimedia.org' },
+  { id: 3, title: 'Starship SN5 Crane Lift', cam: 'HIGH BAY CAM', img: 'https://wikimedia.org' },
+  { id: 4, title: 'Starship Deep Space Concept', cam: 'MISSION RENDER', img: 'https://wikimedia.org' },
 ];
 
 export default function App() {
@@ -73,16 +73,19 @@ export default function App() {
                 <h3 className="font-bold text-sm flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />{cam.name}</h3>
                 <p className="text-xs text-slate-400 font-mono">{cam.info}</p>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {CAMERAS.map((c, i) => (
                   <button key={c.id} onClick={() => setCam(c)} className={`px-3 py-1 rounded text-xs font-bold cursor-pointer ${cam.id === c.id ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>
                     CAM 0{i + 1}
                   </button>
                 ))}
+                <a href={cam.link} target="_blank" rel="noreferrer" className="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400">
+                  Open ↗
+                </a>
               </div>
             </div>
             <div className="aspect-video bg-black">
-              <iframe src={cam.url} title={cam.name} className="w-full h-full" allowFullScreen />
+              <iframe key={cam.id} src={cam.embed} title={cam.name} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
             </div>
           </div>
 
@@ -103,7 +106,7 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PHOTOS.map((p) => (
               <div key={p.id} onClick={() => setZoom(p)} className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden cursor-pointer hover:border-sky-500 transition">
-                <img src={p.img} alt={p.title} className="w-full h-44 object-cover" />
+                <img src={p.img} alt={p.title} className="w-full h-44 object-cover bg-slate-950" />
                 <div className="p-3">
                   <span className="text-[10px] font-mono text-sky-400">{p.cam}</span>
                   <h4 className="text-sm font-semibold mt-0.5">{p.title}</h4>
